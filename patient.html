@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بيانات المريض | موعدي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <small>الخطوة 2 من 3</small>
+    <h1>بيانات المريض</h1>
+    <div class="steps"><span class="on"></span><span class="on"></span><span class=""></span></div>
+  </header>
+  <main>
+    <form id="form">
+      <label>اسم المريض<input name="name" required></label>
+      <label>العمر<input name="age" type="number" min="0" max="120" required></label>
+      <label>رقم الهاتف<input name="phone" type="tel" pattern="0[0-9]{9}" placeholder="09XXXXXXXX" required></label>
+      <label>سبب الزيارة (اختياري)<input name="reason"></label>
+      <button class="main">تأكيد الحجز</button>
+    </form>
+  </main>
+  
+  <script src="app.js"></script>
+  <script>
+const draft = load('draft', null);
+if (!draft) location.replace('doctors.html');
+document.getElementById('form').onsubmit = e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  const booking = { ...draft, ...data, id: Date.now().toString().slice(-6) };
+  save('bookings', [...load('bookings'), booking]);
+  localStorage.removeItem('draft');
+  location.href = 'done.html';
+};
+  </script>
+</body>
+</html>

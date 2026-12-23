@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اختر طبيبك | موعدي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <small>الأطباء</small>
+    <h1>اختر طبيبك</h1>
+    
+  </header>
+  <main>
+    <input id="q" placeholder="ابحث باسم الطبيب" aria-label="بحث">
+    <div id="list"></div>
+  </main>
+  <nav><a href="index.html">الرئيسية</a><a href="bookings.html">حجوزاتي</a></nav>
+  <script src="app.js"></script>
+  <script>
+const spec = new URLSearchParams(location.search).get('s');
+function show() {
+  const q = document.getElementById('q').value.trim();
+  const list = document.getElementById('list');
+  list.textContent = '';
+  DOCTORS.filter(d => (!spec || d.spec === spec) && d.name.includes(q)).forEach(d => {
+    const a = el('a', 'card', list);
+    a.href = 'time.html?d=' + d.id;
+    el('strong', '', a, d.name);
+    el('span', '', a, d.spec + ' - ' + d.hospital);
+    el('span', 'tag', a, 'الكشف: ' + d.price);
+  });
+  if (!list.children.length) el('p', '', list, 'لا يوجد أطباء بهذا البحث.');
+}
+document.getElementById('q').oninput = show;
+show();
+  </script>
+</body>
+</html>

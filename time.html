@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اختر الموعد | موعدي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <small>الخطوة 1 من 3</small>
+    <h1>اختر الموعد</h1>
+    <div class="steps"><span class="on"></span><span class=""></span><span class=""></span></div>
+  </header>
+  <main>
+    <div class="card" id="doc"></div>
+    <h2>اليوم</h2><div class="grid" id="days"></div>
+    <h2>الوقت</h2><div class="grid" id="times"></div>
+    <button class="main" id="next">متابعة</button>
+  </main>
+  
+  <script src="app.js"></script>
+  <script>
+const doctor = DOCTORS.find(d => d.id === Number(new URLSearchParams(location.search).get('d')));
+if (!doctor) location.replace('doctors.html');
+else {
+  const box = document.getElementById('doc');
+  el('strong', '', box, doctor.name);
+  el('span', '', box, doctor.spec + ' - ' + doctor.hospital);
+  const days = [1, 2, 3].map(n => {
+    const x = new Date(); x.setDate(x.getDate() + n);
+    return x.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+  });
+  let day, time;
+  const taken = () => load('bookings').filter(b => b.doctor === doctor.name && b.day === day).map(b => b.time);
+  function choose(id, items, pick, disabled = []) {
+    const wrap = document.getElementById(id);
+    wrap.textContent = '';
+    items.forEach(item => {
+      const b = el('button', 'choice', wrap, item);
+      b.disabled = disabled.includes(item);
+      b.onclick = () => {
+        wrap.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        pick(item);
+      };
+    });
+  }
+  const times = ['4:00 م', '4:30 م', '5:00 م', '5:30 م', '6:00 م', '6:30 م'];
+  choose('days', days, v => { day = v; time = null; choose('times', times, t => time = t, taken()); });
+  document.getElementById('next').onclick = () => {
+    if (!day || !time) return alert('اختر اليوم والوقت أولاً');
+    save('draft', { doctor: doctor.name, hospital: doctor.hospital, day, time });
+    location.href = 'patient.html';
+  };
+}
+  </script>
+</body>
+</html>

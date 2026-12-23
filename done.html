@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تم تأكيد حجزك | موعدي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <small>الخطوة 3 من 3</small>
+    <h1>تم تأكيد حجزك</h1>
+    <div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+  </header>
+  <main>
+    <div id="info"></div>
+    <a class="main" href="bookings.html">عرض حجوزاتي</a>
+  </main>
+  <nav><a href="index.html">الرئيسية</a><a href="bookings.html">حجوزاتي</a></nav>
+  <script src="app.js"></script>
+  <script>
+const last = load('bookings').at(-1);
+if (last) card(last, document.getElementById('info'));
+  </script>
+</body>
+</html>
